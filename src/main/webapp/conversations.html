@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Conversations</title>
+    <script>
+        let socket;
+
+        function connect() {
+            socket = new WebSocket("ws://localhost:8080/assignment1/chat");
+
+            socket.onmessage = function(event) {
+                document.getElementById("chatBox").value += event.data + "\n";
+            };
+        }
+
+        function sendMessage() {
+            const msg = document.getElementById("message").value;
+            socket.send(msg);
+            document.getElementById("message").value = "";
+        }
+    </script>
+</head>
+<body onload="connect()">
+    <h1>Conversations</h1>
+    <textarea id="chatBox" rows="10" cols="50" readonly></textarea><br>
+    <input type="text" id="message">
+    <button onclick="sendMessage()">Send</button>
+</body>
+</html>

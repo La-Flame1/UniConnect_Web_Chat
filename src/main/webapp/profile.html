@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UniConnect - Profile Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); 
+            min-height: 100vh; 
+            color: white; 
+            padding: 20px; 
+        }
+        
+        .profile-container { 
+            max-width: 500px; 
+            margin: 0 auto; 
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(15px); 
+            border-radius: 20px; 
+            padding: 30px; 
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        
+        .profile-header { 
+            text-align: center; 
+            margin-bottom: 30px; 
+        }
+        
+        .profile-title { 
+            font-size: 28px; 
+            font-weight: bold; 
+            background: linear-gradient(45deg, #00bcd4, #ffffff); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+            margin-bottom: 10px; 
+        }
+        
+        .current-user { 
+            color: rgba(255, 255, 255, 0.8); 
+            font-size: 16px; 
+        }
+        
+        .tabs { 
+            display: flex; 
+            background: rgba(255, 255, 255, 0.1); 
+            border-radius: 10px; 
+            padding: 5px; 
+            margin-bottom: 25px; 
+        }
+        
+        .tab { 
+            flex: 1; 
+            padding: 10px; 
+            text-align: center; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            font-size: 14px; 
+        }
+        
+        .tab.active { 
+            background: #00bcd4; 
+            color: white; 
+        }
+        
+        .tab:hover:not(.active) { 
+            background: rgba(0, 188, 212, 0.2); 
+        }
+        
+        .form-section { 
+            display: none; 
+        }
+        
+        .form-section.active { 
+            display: block; 
+        }
+        
+        .input-group { 
+            margin-bottom: 20px; 
+        }
+        
+        .input-group label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 500; 
+            color: rgba(255, 255, 255, 0.9); 
+        }
+        
+        .input-group input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 2px solid rgba(255, 255, 255, 0.2); 
+            border-radius: 8px; 
+            background: rgba(255, 255, 255, 0.1); 
+            color: white; 
+            font-size: 14px; 
+            transition: all 0.3s ease; 
+        }
+        
+        .input-group input:focus { 
+            outline: none; 
+            border-color: #00bcd4; 
+            box-shadow: 0 0 10px rgba(0, 188, 212, 0.3); 
+        }
+        
+        .input-group input::placeholder { 
+            color: rgba(255, 255, 255, 0.5); 
+        }
+        
+        .profile-pic-section { 
+            text-align: center; 
+        }
+        
+        .profile-pic-preview { 
+            width: 100px; 
+            height: 100px; 
+            border-radius: 50%; 
+            background: #00bcd4; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin: 0 auto 20px; 
+            font-size: 48px; 
+            color: white; 
+        }
+        
+        .update-btn { 
+            width: 100%; 
+            padding: 12px; 
+            background: linear-gradient(45deg, #00bcd4, #26c6da); 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            margin-top: 10px; 
+        }
+        
+        .update-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 25px rgba(0, 188, 212, 0.4); 
+        }
+        
+        .success-msg { 
+            background: rgba(76, 175, 80, 0.2); 
+            color: #4caf50; 
+            padding: 12px; 
+            border-radius: 8px; 
+            margin-bottom: 20px; 
+            border-left: 4px solid #4caf50; 
+            font-size: 14px; 
+        }
+        
+        .error-msg { 
+            background: rgba(244, 67, 54, 0.2); 
+            color: #ff5252; 
+            padding: 12px; 
+            border-radius: 8px; 
+            margin-bottom: 20px; 
+            border-left: 4px solid #ff5252; 
+            font-size: 14px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1 class="profile-title">Profile Settings</h1>
+            <div class="current-user">Logged in as: <strong id="current-username-display">Username</strong></div>
+        </div>
+        
+        <!-- Success/Error messages will be inserted here by JavaScript -->
+        <div id="message-container"></div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showSection('username')"><i class="fas fa-user"></i> Username</div>
+            <div class="tab" onclick="showSection('password')"><i class="fas fa-lock"></i> Password</div>
+            <div class="tab" onclick="showSection('profile-pic')"><i class="fas fa-image"></i> Picture</div>
+        </div>
+        
+        <!-- Username section -->
+        <div class="form-section active" id="username-section">
+            <form action="profile" method="post">
+                <input type="hidden" name="action" value="update-username">
+                <div class="input-group">
+                    <label for="current-username">Current Username</label>
+                    <input type="text" id="current-username" readonly style="opacity: 0.7;">
+                </div>
+                <div class="input-group">
+                    <label for="new-username">New Username</label>
+                    <input type="text" id="new-username" name="new-username" placeholder="Enter new username" required>
+                </div>
+                <button type="submit" class="update-btn">Update Username</button>
+            </form>
+        </div>
+        
+        <!-- Password section -->
+        <div class="form-section" id="password-section">
+            <form action="profile" method="post">
+                <input type="hidden" name="action" value="update-password">
+                <div class="input-group">
+                    <label for="current-password">Current Password</label>
+                    <input type="password" id="current-password" name="current-password" placeholder="Enter current password" required>
+                </div>
+                <div class="input-group">
+                    <label for="new-password">New Password</label>
+                    <input type="password" id="new-password" name="new-password" placeholder="Enter new password" required>
+                </div>
+                <div class="input-group">
+                    <label for="confirm-password">Confirm New Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm new password" required>
+                </div>
+                <button type="submit" class="update-btn">Update Password</button>
+            </form>
+        </div>
+        
+        <!-- Profile picture section -->
+        <div class="form-section" id="profile-pic-section">
+            <div class="profile-pic-section">
+                <div class="profile-pic-preview">
+                    <i class="fas fa-user"></i>
+                </div>
+                <form action="profile" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="action" value="update-profile-pic">
+                    <div class="input-group">
+                        <label for="profile-pic">Choose Profile Picture</label>
+                        <input type="file" id="profile-pic" name="profile-pic" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="update-btn">Update Picture</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionName) {
+            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(sectionName + '-section').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Function to display messages
+        function showMessage(type, message) {
+            const container = document.getElementById('message-container');
+            const messageClass = type === 'success' ? 'success-msg' : 'error-msg';
+            const icon = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+            
+            container.innerHTML = `<div class="${messageClass}"><i class="${icon}"></i> ${message}</div>`;
+        }
+
+        // Function to update current username display
+        function updateCurrentUsername(username) {
+            document.getElementById('current-username-display').textContent = username;
+            document.getElementById('current-username').value = username;
+        }
+
+        // Check URL parameters for messages on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const message = urlParams.get('message');
+            const error = urlParams.get('error');
+            const section = urlParams.get('section') || 'username';
+            
+            if (message === 'success') {
+                showMessage('success', 'Profile updated successfully!');
+            } else if (error === 'error') {
+                showMessage('error', 'Failed to update profile. Please try again.');
+            }
+            
+            // Show the appropriate section
+            if (section !== 'username') {
+                showSection(section);
+            }
+        });
+    </script>
+</body>
+</html>

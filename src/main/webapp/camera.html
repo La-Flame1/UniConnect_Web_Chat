@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Camera Interaction</title>
+</head>
+<body>
+    <h1>Camera / Video Interaction</h1>
+    <video id="video" width="400" height="300" autoplay></video>
+    <button onclick="takePhoto()">Take Photo</button>
+    <canvas id="canvas" width="400" height="300"></canvas>
+
+    <script>
+        const video = document.getElementById("video");
+        const canvas = document.getElementById("canvas");
+        const context = canvas.getContext("2d");
+
+        // Access webcam
+        navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+            .then(stream => {
+                video.srcObject = stream;
+            })
+            .catch(err => {
+                console.error("Error accessing camera:", err);
+            });
+
+        function takePhoto() {
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        }
+    </script>
+</body>
+</html>
+
